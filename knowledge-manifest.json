@@ -5,7 +5,8 @@
     {
       "id": "ADR-C01-customer-lifecycle-workspace-ownership",
       "type": "adr",
-      "status": null,
+      "status": "draft",
+      "status_raw": "Proposed",
       "owner": null,
       "supersedes": [],
       "superseded_by": [],
@@ -15,7 +16,8 @@
     {
       "id": "ADR-C02-customer-event-domain-time-semantics",
       "type": "adr",
-      "status": null,
+      "status": "accepted",
+      "status_raw": "Accepted",
       "owner": null,
       "supersedes": [],
       "superseded_by": [],
@@ -25,7 +27,8 @@
     {
       "id": "ADR-C03-shared-identity-consumer-boundary",
       "type": "adr",
-      "status": null,
+      "status": "draft",
+      "status_raw": "Proposed",
       "owner": null,
       "supersedes": [],
       "superseded_by": [],
