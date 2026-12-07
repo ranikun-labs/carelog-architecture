@@ -1,3 +1,5 @@
+이 레포는 Carelog 아키텍처의 정본 spec이다.
+
 # Carelog Architecture Foundation
 
 This repository is the canonical home for Carelog-specific product architecture, ADRs, and cross-repository contracts. It records product meaning and ownership boundaries; it does not replace executable implementation repositories or the platform-wide constitution.
