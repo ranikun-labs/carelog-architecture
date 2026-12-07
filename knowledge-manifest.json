@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source": "frontmatter id (id|adr_id|decision_id|document_id) + record-folder filenames (adr/, decisions/, history/, decision-log.md)",
+  "documents": [
+    {
+      "id": "ADR-C01-customer-lifecycle-workspace-ownership",
+      "type": "adr",
+      "status": null,
+      "owner": null,
+      "supersedes": [],
+      "superseded_by": [],
+      "path": "adr/ADR-C01-customer-lifecycle-workspace-ownership.md",
+      "id_source": "filename"
+    },
+    {
+      "id": "ADR-C02-customer-event-domain-time-semantics",
+      "type": "adr",
+      "status": null,
+      "owner": null,
+      "supersedes": [],
+      "superseded_by": [],
+      "path": "adr/ADR-C02-customer-event-domain-time-semantics.md",
+      "id_source": "filename"
+    },
+    {
+      "id": "ADR-C03-shared-identity-consumer-boundary",
+      "type": "adr",
+      "status": null,
+      "owner": null,
+      "supersedes": [],
+      "superseded_by": [],
+      "path": "adr/ADR-C03-shared-identity-consumer-boundary.md",
+      "id_source": "filename"
+    }
+  ]
+}
