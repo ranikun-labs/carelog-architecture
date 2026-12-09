@@ -60,3 +60,17 @@ ref는 분석 시점의 재현 기준이며 영구 불변 값이 아니다.
 - `carelog-architecture` 저장소에는 검토 대기·인계 성격의 정식 경로(`review`, `handoff`, `legacy` 등)가 없다. `README.md`·`AGENTS.md`의 문서 배치 규칙도 이 분석의 위치를 정하지 않는다.
 - 기존 디렉터리(`adr/`, `architecture/`, `contracts/`)는 정본 Product 문서 전용이므로 비정본 분석을 두지 않는다.
 - 따라서 `docs/design-engineering/2026-11-carelog-design-system-application/`에 두고, 이 README 상단에 비정본 상태를 명시한다. 정본 승격 시 `adr/` 또는 `contracts/`로 옮기고 이 폴더는 참고 자료로 남기거나 정리한다.
+
+## Owner 결정 (2026-12-09 승인)
+
+정본: [`contracts/carelog-brand-color.md`](../../../contracts/carelog-brand-color.md). 측정 근거: [`evidence-2026-12-09-teal.md`](evidence-2026-12-09-teal.md). Jira RPL-63.
+
+- Carelog 브랜드색 Teal 확정. Light 기본 `#007974` 유지.
+- Dark Teal 위 글자색 `#0b1220` 채택 (실제 배경 `#3cb7ab`와 대비 충족 전제).
+- 선택 상태 시각 구분 보강은 별도 후속. 필수 접근성 기준 위반이 확인되면 선택적 개선으로 분류하지 않는다.
+- 2026-11-24 LOCK 해제·반경 16/10 승인은 유지한다.
+
+대체되는 본문 항목:
+- `02-contract-gap.md` 격차 #1(브랜드색, "Owner 지정" 표기) -> 확정으로 대체.
+- `02-contract-gap.md` D-2(다크 on-strong) -> `#0b1220` 채택(조건부)으로 대체.
+- 참고: `02-contract-gap.md`의 D-1은 브랜드가 아니라 반경 결정이며 2026-11-24에 이미 승인됐다. 브랜드 결정은 격차 #1에 해당한다.
