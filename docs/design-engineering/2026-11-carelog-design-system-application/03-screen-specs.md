@@ -84,7 +84,7 @@ Button(strong/subtle/neutral/text/text-neutral/danger-text/danger-strong) · Bad
 | WeekStrip | 활성 일 = brand-subtle + deep 글자 + `aria-current=date`. **요일 11px → 12px**. 일정 점(●)=brand, 오늘 표시(○) = brand 테두리 → 색 외 단서는 `오늘` 라벨(스크린리더 `aria-label` 현행) 유지. 셀 최소 44×56 |
 | OverdueCue | warning Notice형(warning-bg + warning 글자 + 건수 텍스트). `정리 필요 N개` 텍스트가 이미 있으므로 `Badge` 중복 제거 가능(배지=상태에만 규칙과 충돌 안 함: 건수는 텍스트) |
 | DateSection 헤더 | `inset` 면 + `type-supporting` 700. 오늘 라벨은 brand strong → **inset(#f2f4f6) 위 strong 4.78 OK**, 다크 7.7 OK. 단 `bg-subtle`이 `accent-bg`로 대체되면 미달이므로 헤더 배경은 inset 고정 |
-| AgendaRow | 상태 레일 3px(PLANNED=info, Overdue=warning, OCCURRED/CANCELLED=중립) + 시각(key-value 20/ tabular) + 제목(content-title) + 요약 1~2줄 + 고객 링크(deep, 44 터치). **배지는 `정리 필요`·`취소됨`만**(descriptor 배지 → 텍스트). 행 전체 클릭 영역 현행 구조(absolute button) 유지. 행 구분은 divider 1px, 카드로 감싸지 않음 |
+| AgendaRow | 상태 레일 3px(PLANNED=info, Overdue=warning, OCCURRED/CANCELLED=중립) + 시각(key-value 20/ tabular) + 제목(content-title) + 요약 1~2줄(**예외**: 글자 확대 시(루트 font-size > 16px) WCAG 1.4.4를 지키도록 줄 수 제한 없이 줄바꿈, RPL-491) + 고객 링크(deep, 44 터치). **배지는 `정리 필요`·`취소됨`만**(descriptor 배지 → 텍스트). 행 전체 클릭 영역 현행 구조(absolute button) 유지. 행 구분은 divider 1px, 카드로 감싸지 않음 |
 | CANCELLED | 헤더(시각·제목)만 약화(text-secondary), 요약·메모는 원래 불투명도 [계약 유지] |
 | 하이라이트 | `event-highlight` 애니메이션: brand-subtle → card. `prefers-reduced-motion` 시 정적 유지(현행 유지) |
 | 상태 | 로딩 AgendaSkeleton(`aria-hidden`+`role=status` 텍스트) / 오류 ErrorState+재시도(text) / 고객 0명 EmptyState + `첫 고객 추가`(strong 1 — 이때 헤더 `+ 일정`은 **비활성이 아니라 현행대로 표시**하므로 strong 2개가 된다 → 고객 0명 상태에서는 `+ 일정`을 subtle로 낮추는 상태 의존 variant 제안. 코드가 이미 `hasNoCustomers` 분기를 가짐) / 일정 0 EmptyState(neutral `고객 보기`) / 선택 날짜 일정 없음 텍스트 |
@@ -100,12 +100,12 @@ Button(strong/subtle/neutral/text/text-neutral/danger-text/danger-strong) · Bad
 | 목적 | 내 고객 훑어 열기 |
 | Key | 고객 이름 |
 | 진한 버튼 | `+ 고객 추가` strong 1(목록이 있을 때 헤더, 0명이면 헤더 CTA 숨김 + EmptyState CTA 1) — **현행 규칙과 동일** [확인] |
-| 행 | 카드 1장 안에 divider 목록(`ListRow` 제안, Finance P1 계획). 이름(content-title) / 최근 연락일(meta) / 맥락 요약 1줄(supporting, tertiary 이상). **워크스페이스 Badge → 텍스트**(메타). 레일/상태 배지는 목록 행에 쓰지 않음(상태는 일정 쪽) — 설계안은 "상태 레일+배지+다음 일정"을 제안했지만 **계약 없음·데이터 필요(다음 일정 조회는 목록 응답에 없음)** → 이번 범위에서 채택 안 함 [보류 제안] |
+| 행 | 카드 1장 안에 divider 목록(`ListRow` 제안, Finance P1 계획). 이름(content-title) / 최근 연락일(meta) / 맥락 요약 1줄(supporting, tertiary 이상. **예외**: 글자 확대 시(루트 font-size > 16px) WCAG 1.4.4를 지키도록 줄바꿈 허용, RPL-491). **워크스페이스 Badge → 텍스트**(메타). 레일/상태 배지는 목록 행에 쓰지 않음(상태는 일정 쪽) — 설계안은 "상태 레일+배지+다음 일정"을 제안했지만 **계약 없음·데이터 필요(다음 일정 조회는 목록 응답에 없음)** → 이번 범위에서 채택 안 함 [보류 제안] |
 | 선택(2단) | 선택 행 = brand-subtle 면 + `aria-current=true`. 색 외 단서: 굵은 이름. 현행 유지 |
 | 검색·필터·정렬 | **추가하지 않음**(계약 없음) |
 | 상태 | 로딩 `role=status` 텍스트 / 오류 EmptyState→ErrorState + 재시도 / 빈 EmptyState + 첫 고객 추가 |
 | 반응형 | 375: 행 세로 쌓기. xl: 행 가로 배치 현행 유지. ≥1100: 마스터 목록 + 상세 |
-| 개인정보 | 요약 1줄 clamp 유지. 증거 캡처는 합성 데이터 |
+| 개인정보 | 요약 1줄 clamp 유지(**예외**: 기본 크기에서는 1줄 clamp, 글자 확대 시 WCAG 1.4.4를 지키도록 줄바꿈한다(해제 조건은 루트 font-size > 16px이며 뷰포트·컨테이너 너비가 아니다. 검증은 200%에서 375·480·768 E2E. Carelog 한정이며 공유 토큰·디자인시스템 규칙으로 만들지 않는다. Owner 결정 2026-12-09, RPL-491)). 증거 캡처는 합성 데이터 |
 
 ## 4. 고객 추가·수정 (C2, C4)
 
