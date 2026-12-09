@@ -33,7 +33,8 @@ The self-only check belongs to the application service, not only the web layer, 
 
 ## Missing and Deferred
 
-- Read behavior of `GET /users/**` and the public `POST /users/managers` registration path are not changed by this contract.
+- Read behavior of `GET /users/**` is not changed by this contract.
+- Manager registration uses only the official path `POST /api/v1/auth/carelog/registration` (platform Core). The legacy public `POST /users/managers` registration path is blocked (RPL-480, 2026-12-09): it created accounts that could not log in, without any authentication. carelog-be removes the endpoint and its public-URL entry.
 - Administrator or organization-owner roles that may manage other Managers are not defined.
 - Error body schema, audit logging, and rate limiting are not defined.
 - Persistence or migration changes are not part of this contract.
