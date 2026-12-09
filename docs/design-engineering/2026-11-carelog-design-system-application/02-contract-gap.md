@@ -47,7 +47,7 @@
 | ID | 결정 | 이번 문서의 가정 | 되돌림 |
 |---|---|---|---|
 | D-1 | 반경: Carelog card 12 → 16, control 8 → 10 (LOCK 해제 효과) | 채택(설계안 D3 "card 16 / control 10 유지 추천") | 토큰 2~3개 |
-| D-2 | Teal 다크 `on-strong` `#0b1220`(7.63) | 채택, **Owner 확정 전 "제안" 표기** | 토큰 1개 |
+| D-2 | Teal 다크 `on-strong` `#0b1220`(7.63) | 채택, **Owner 확정 전 "제안" 표기** (2026-12-09 결정으로 대체: `#0b1220` 채택(조건부), 정본 `contracts/carelog-brand-color.md`) | 토큰 1개 |
 | D-3 | 2단 조건 "가로 && ≥1100" 유지 vs 폭 기준 | **유지**(구조 무변경) | `adaptiveHostModel.ts` 한 함수 |
 | D-4 | 상태 레일 PLANNED=info 매핑 | 채택 제안. 브랜드(Teal)와 info(#2a4f86 navy)는 색이 달라 혼동 위험 낮음. 다만 **일정 화면의 PLANNED 레일이 "파랑"이 되어 기존 "예정=브랜드색" 인상이 사라진다** | 레일 토큰 3개 |
 | D-5 | 웜→쿨 page 배경 | 채택(Foundation 공통) | 토큰 3개 |
