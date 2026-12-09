@@ -35,6 +35,7 @@ Product architecture owns the Carelog meaning of a consumed identity and product
 | Customer events | [ADR-C02](adr/ADR-C02-customer-event-domain-time-semantics.md), [customer event lifecycle contract](contracts/customer-event-lifecycle.md) |
 | Identity boundary | [ADR-C03](adr/ADR-C03-shared-identity-consumer-boundary.md), [authenticated Carelog context contract](contracts/authenticated-carelog-context.md) |
 | Manager account management | [manager account management contract](contracts/manager-account-management.md) |
+| Brand color | [Carelog brand color contract](contracts/carelog-brand-color.md) |
 
 Decision status and implementation status remain separate. In particular, an Accepted product invariant does not prove that the backend API or persistence implementation is complete.
 
