@@ -7,3 +7,7 @@ Owner 의사결정 로그. 추가만 한다. 한 줄 형식: 날짜 · 결정 ·
 - 2026-12-09 · 권한 수정 테스트가 PR CI에서 실제로 돌도록 carelog-be 테스트 목록에 추가하고, 4개 클래스 실행 건수를 검사해 0건·건너뜀이면 실패시킨다 · [carelog-be#75](https://github.com/ranikun-labs/carelog-be/pull/75) · RPL-465
 - 2026-12-09 · 매니저 가입은 정식 경로 POST /api/v1/auth/carelog/registration 하나로 하고, 인증 없이 로그인 불가 계정을 만들던 옛 공개 가입 POST /users/managers는 막는다(Owner "막기") · [매니저 계정 관리 계약](../../contracts/manager-account-management.md) · RPL-480
 - 2026-12-09 · 고객 카드 요약은 기본 글자 크기에서 1줄 clamp를 유지하되, 글자 확대 시(루트 font-size > 16px) WCAG 1.4.4를 지키도록 줄바꿈한다(Owner "확대 시만 예외", 200%에서 375·480·768 E2E로 검증, Carelog 한정) · [carelog-fe#90](https://github.com/ranikun-labs/carelog-fe/pull/90) · RPL-491
+- 2026-12-10 · RPL-63은 자동 회귀 통과 후 바로 닫지 않고, Owner 실기기·스크린리더 수동 확인 후 Done 전환한다(Owner "수동 확인 후 닫기") · [RPL-63 체크리스트 코멘트 #11362](https://ranikunlabs.atlassian.net/browse/RPL-63) · RPL-63
+- 2026-12-10 · 같은 조직 다른 사용자의 이메일·연락처 노출(GET /users/user-id/{userId}, /users/email/{email})은 출시 전에 본인만 조회·타인 404로 고친다(Owner "출시 전 수정") · [RPL-476](https://ranikunlabs.atlassian.net/browse/RPL-476) · RPL-476
+- 2026-12-10 · relation_entries 기반 치료일지 API는 이번 출시 범위가 아니며, 출시 일지는 customer-events 기반으로 한다(Owner "이번 범위 아님") · [RPL-63](https://ranikunlabs.atlassian.net/browse/RPL-63) · RPL-63
+- 2026-12-10 · refresh 토큰 해시 저장·재사용 탐지·계정 상태 확인·Gateway 토큰 종류 검사는 베타 실데이터 투입 전 필수로 지금 병렬 착수한다(Owner "베타 실데이터 전 필수, 지금 병렬 착수") · [RPL-452](https://ranikunlabs.atlassian.net/browse/RPL-452) · RPL-452
