@@ -11,3 +11,6 @@ Owner 의사결정 로그. 추가만 한다. 한 줄 형식: 날짜 · 결정 ·
 - 2026-12-10 · 같은 조직 다른 사용자의 이메일·연락처 노출(GET /users/user-id/{userId}, /users/email/{email})은 출시 전에 본인만 조회·타인 404로 고친다(Owner "출시 전 수정") · [RPL-476](https://ranikunlabs.atlassian.net/browse/RPL-476) · RPL-476
 - 2026-12-10 · relation_entries 기반 치료일지 API는 이번 출시 범위가 아니며, 출시 일지는 customer-events 기반으로 한다(Owner "이번 범위 아님") · [RPL-63](https://ranikunlabs.atlassian.net/browse/RPL-63) · RPL-63
 - 2026-12-10 · refresh 토큰 해시 저장·재사용 탐지·계정 상태 확인·Gateway 토큰 종류 검사는 베타 실데이터 투입 전 필수로 지금 병렬 착수한다(Owner "베타 실데이터 전 필수, 지금 병렬 착수") · [RPL-452](https://ranikunlabs.atlassian.net/browse/RPL-452) · RPL-452
+- 2026-12-22 · Carelog 일정과 일정 생성 멱등 기록은 한 단위로 옮긴다. 고객 생성 멱등 기록은 고객을 옮길 때까지 PostgreSQL에 둔다(Owner 결정 C-1) · [RPL-606 코멘트 12413](https://ranikunlabs.atlassian.net/browse/RPL-606?focusedCommentId=12413) · RPL-606
+- 2026-12-22 · 새 저장소 계약 시험을 PR CI 실행 목록과 실행 증거 목록에 넣는다(Owner 결정 C-2) · [RPL-606 코멘트 12413](https://ranikunlabs.atlassian.net/browse/RPL-606?focusedCommentId=12413) · RPL-606
+- 2026-12-22 · C-1·C-2 승인 범위는 저장 방식에 한정한다. 데이터 이전·DB Apply·Cutover·기능 활성화·배포·인증 PR 병합 승인이 아니다. 실제 데이터 양은 UNKNOWN이다 · [RPL-606 코멘트 12413](https://ranikunlabs.atlassian.net/browse/RPL-606?focusedCommentId=12413) · RPL-606
