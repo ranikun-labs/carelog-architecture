@@ -21,6 +21,7 @@ A Manager may update or delete only the Manager's own account. The authenticated
 | Manager acts on another Manager in the same organization | Rejected as `404 Not Found`; target unchanged |
 | Manager acts on a Manager in another organization | Rejected as `404 Not Found`; target unchanged |
 | Target is a Customer record | Rejected as before (`403 Forbidden`); Customer changes go through the Customer API |
+| Target is a Customer record held only in the DynamoDB store | Rejected as `404 Not Found`, the same as a nonexistent account, so the response discloses less than the `403` above; Customer changes still go through the Customer API |
 | Unauthenticated caller | Rejected by authentication, unchanged |
 
 ### Existence is not disclosed
