@@ -14,3 +14,4 @@ Owner 의사결정 로그. 추가만 한다. 한 줄 형식: 날짜 · 결정 ·
 - 2026-12-22 · Carelog 일정과 일정 생성 멱등 기록은 한 단위로 옮긴다. 고객 생성 멱등 기록은 고객을 옮길 때까지 PostgreSQL에 둔다(Owner 결정 C-1) · [RPL-606 코멘트 12413](https://ranikunlabs.atlassian.net/browse/RPL-606?focusedCommentId=12413) · RPL-606
 - 2026-12-22 · 새 저장소 계약 시험을 PR CI 실행 목록과 실행 증거 목록에 넣는다(Owner 결정 C-2) · [RPL-606 코멘트 12413](https://ranikunlabs.atlassian.net/browse/RPL-606?focusedCommentId=12413) · RPL-606
 - 2026-12-22 · C-1·C-2 승인 범위는 저장 방식에 한정한다. 데이터 이전·DB Apply·Cutover·기능 활성화·배포·인증 PR 병합 승인이 아니다. 실제 데이터 양은 UNKNOWN이다 · [RPL-606 코멘트 12413](https://ranikunlabs.atlassian.net/browse/RPL-606?focusedCommentId=12413) · RPL-606
+- 2026-12-23 · 매니저의 전화번호와 주소는 제품에서 쓰지 않으므로 입력·응답·저장 경로에서 제거한다. 고객의 연락처·주소는 범위 밖이다. 기존 DB 값의 물리 삭제와 파괴적 마이그레이션은 승인하지 않으며, 비밀번호 변경은 공통 Identity가 맡는다(Owner 결정) · [매니저 계정 관리 계약](../../contracts/manager-account-management.md) · RPL-606

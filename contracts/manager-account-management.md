@@ -6,8 +6,8 @@
 | Owner | Carelog Product Main |
 | Scope | Carelog-local update and delete of a Manager account through the generic user API |
 | Related contracts | [Customer ownership](customer-ownership.md), [Authenticated Carelog context](authenticated-carelog-context.md) |
-| Jira | RPL-465 (parent RPL-64) |
-| Wire/schema status | Not defined by this contract; the HTTP status below is the only wire commitment |
+| Jira | RPL-465 (parent RPL-64), RPL-606 |
+| Wire/schema status | Not defined by this contract; the HTTP statuses and the Manager contact fields below are the only wire commitments |
 
 ## Product semantic
 
@@ -31,9 +31,32 @@ Another Manager's account is answered with the same `404` as a nonexistent accou
 
 The self-only check belongs to the application service, not only the web layer, so every caller of the update and delete operations is subject to it. The requester is the authenticated principal supplied by the trusted context; a client-supplied identifier is never the source of authority.
 
+## Manager contact fields are not collected
+
+Decided by the Owner on 2026-12-23 (RPL-606). The product does not use a Manager's phone number or address, so Carelog no longer accepts, returns, or stores them.
+
+| Surface | Contract |
+| --- | --- |
+| `PATCH /users/{publicId}` request | `phoneEncrypted` and `addressEncrypted` are removed. `password` is the only field |
+| `GET /users/user-id/{userId}`, `GET /users/email/{email}`, and `PATCH /users/{publicId}` responses | `phoneEncrypted` and `addressEncrypted` are removed. The other fields are unchanged |
+| A client that still sends the removed fields | The fields are ignored. They cause no error and change nothing |
+| Values already stored | Not deleted, not changed, and not returned. Physical deletion and dropping the columns need a separate approval |
+
+Customer contact data is outside this change.
+
+## Password changes
+
+| Manager account | `PATCH /users/{publicId}` with `password` |
+| --- | --- |
+| Registered through platform Core | Rejected as `403 Forbidden`. The password belongs to the shared Identity, not to Carelog |
+| Legacy account whose password Carelog holds | Unchanged: allowed for the Manager's own account |
+
+The result does not depend on which storage Carelog uses.
+
 ## Missing and Deferred
 
-- Read behavior of `GET /users/**` is not changed by this contract.
+- Apart from the removed contact fields, read behavior of `GET /users/**` is not changed by this contract.
+- Where a Manager registered through platform Core changes the password is decided by the shared Identity, not here.
 - Manager registration uses only the official path `POST /api/v1/auth/carelog/registration` (platform Core). The legacy public `POST /users/managers` registration path is blocked (RPL-480, 2026-12-09): it created accounts that could not log in, without any authentication. carelog-be removes the endpoint and its public-URL entry.
 - Administrator or organization-owner roles that may manage other Managers are not defined.
 - Error body schema, audit logging, and rate limiting are not defined.
